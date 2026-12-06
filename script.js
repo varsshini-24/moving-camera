@@ -579,7 +579,7 @@
     roundedRect(ctx, -13.5, -18, 27, 36, 9); ctx.fillStyle = body; ctx.fill();
     ctx.shadowBlur = 0;
     ctx.fillStyle = "#092331";
-    ctx.beginPath(); ctx.ellipse(player.facing * 4, -3, 2.7, 4.4, -player.facing * 0.15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(player.facing * 4 + clamp(player.vx / 280, -1, 1), -3, 2.7, 4.4, -player.facing * 0.15, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#ffffff";
     ctx.beginPath(); ctx.arc(player.facing * 4.6, -4.6, 1.1, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#a9ffff";
