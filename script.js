@@ -482,7 +482,8 @@
       for (const t of level.triggers || []) {
         if (intersects(player, t)) {
           triggerUsed = true;
-          camera.targetX = t.target[0]; camera.targetY = t.target[1];
+          camera.targetX = clamp(t.target[0], b.minX, b.maxX);
+          camera.targetY = clamp(t.target[1], b.minY, b.maxY);
           stageShifts++; camera.shifts++; pendingShiftDistance = 0;
           scriptedCamera = t.duration;
           camera.manualLock = true;
