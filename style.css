@@ -42,6 +42,7 @@ canvas {
   image-rendering: auto;
   touch-action: none;
   outline: none;
+  user-select: none;
 }
 
 .screen-reader {
