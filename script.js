@@ -675,6 +675,7 @@
     drawText(`CAM ${mode}`, 712, 43, 13, mode === "LOCKED" ? COLORS.amber : COLORS.cyan);
     drawText(`SHIFTS ${stageShifts}   ·   ${Math.round(stageDistance)}u`, 712, 65, 11, COLORS.white);
     drawText(`SHARD ${shardTaken || save.shards[stageIndex] ? "◆" : "◇"}   ·   DEATHS ${deathCount}`, 40, 105, 11, shardTaken ? COLORS.amber : COLORS.muted);
+    drawText(`TOTAL SHARDS ${save.shards.filter(Boolean).length}/${stages.length}`, 40, 124, 9, COLORS.muted);
 
     const barX = 398, barY = H - 31, barW = 164;
     ctx.fillStyle = "#08111dcc"; roundedRect(ctx, 380, H - 51, 200, 39, 10); ctx.fill();
