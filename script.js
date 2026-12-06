@@ -91,7 +91,7 @@
     },
     {
       name: "Switchboard", subtitle: "A pressure plate calls the camera to its scripted mark.",
-      spawn: [64, 405], bounds: [-220, 460, -100, 0], prompt: "STEP ON THE PLATE   ·   TRIGGERED CAMERA IS TEMPORARILY LOCKED",
+      spawn: [64, 405], bounds: [-220, 460, -100, 0], prompt: "STEP ON THE PLATE - CAMERA PANS TO ALIGN THE BRIDGE",
       platforms: [
         { x: 0, y: 470, w: 340, h: 70 }, { x: 510, y: 440, w: 115, h: 18, type: "CAM_LOCKED" },
         { x: 705, y: 470, w: 255, h: 70 }, { x: 830, y: 390, w: 85, h: 16 }
@@ -102,7 +102,7 @@
     },
     {
       name: "Lock Zone", subtitle: "Free pan beyond the signal zone. In the zone, your view is fixed.",
-      spawn: [64, 405], bounds: [0, 420, 0, 0], par: [560, 4], prompt: "THE STRIPED ZONE LOCKS PAN WHILE YOU STAND INSIDE",
+      spawn: [64, 405], bounds: [0, 420, 0, 0], par: [560, 4], prompt: "FREE PAN OUTSIDE - CAMERA LOCKS INSIDE THE STRIPED ZONE",
       platforms: [
         { x: 0, y: 470, w: 230, h: 70 }, { x: 285, y: 410, w: 105, h: 18, type: "CAM_LOCKED" },
         { x: 480, y: 350, w: 110, h: 18, type: "PARALLAX", factor: 0.5 },
