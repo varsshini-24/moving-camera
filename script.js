@@ -488,7 +488,7 @@
           scriptedCamera = t.duration;
           camera.manualLock = true;
           sound("trigger");
-          emit(t.x + t.w / 2, t.y, COLORS.cyan, 12, { speed: 70, lift: 20 });
+          emit(t.x + t.w / 2, t.y, COLORS.cyan, 14, { speed: 70, lift: 20 });
           break;
         }
       }
