@@ -736,7 +736,7 @@
     drawText("MOVING", W / 2, 142, 18, COLORS.cyan, "center");
     drawText("CAMERA", W / 2, 196, 50, COLORS.white, "center");
     drawText("SIGNAL LOST", W / 2, 229, 13, COLORS.muted, "center");
-    drawText("THE CAMERA IS PART OF THE PUZZLE", W / 2, 265, 12, "#9ab2c3", "center");
+    drawText("THE CAMERA IS PART OF THE PUZZLE", W / 2, 265 + py * 0.18, 12, "#9ab2c3", "center");
     buttons.length = 0;
     button("PLAY", W / 2 - 100, 304, 200, 42, () => loadStage(save.unlocked));
     button("STAGE SELECT", W / 2 - 100, 356, 200, 42, () => { state = State.SELECT; });
