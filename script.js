@@ -294,7 +294,7 @@
     camera.shifts = camera.distance = 0;
     particles = [];
     triggerUsed = false; scriptedCamera = 0; zoneLock = false;
-    shardTaken = false; stageShifts = 0; stageDistance = 0; deathCount = 0;
+    shardTaken = Boolean(save.shards[stageIndex]); stageShifts = 0; stageDistance = 0; deathCount = 0;
     pendingShiftDistance = 0;
     runStars = 0;
     state = State.PLAYING;
@@ -475,6 +475,8 @@
     }
     if (level.shard && !shardTaken && intersects(player, { x: level.shard[0] - 12, y: level.shard[1] - 12, w: 24, h: 24 })) {
       shardTaken = true;
+      save.shards[stageIndex] = true;
+      persist();
       emit(level.shard[0], level.shard[1], COLORS.amber, 18, { speed: 100, life: 0.65 });
       sound("trigger");
       setStatus("Aperture shard collected.");
