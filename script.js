@@ -311,8 +311,9 @@
   }
 
   function nextStage() {
+    const silverDistance = Math.max(level.parScore, level.par[0] * 1.45);
     runStars = stageDistance <= level.par[0] && stageShifts <= level.par[1] && shardTaken ? 3 :
-      stageDistance <= level.par[0] * 1.45 && stageShifts <= level.par[1] + 2 ? 2 : 1;
+      stageDistance <= silverDistance && stageShifts <= level.par[1] + 2 ? 2 : 1;
     save.stars[stageIndex] = Math.max(save.stars[stageIndex], runStars);
     if (shardTaken) save.shards[stageIndex] = true;
     save.unlocked = Math.max(save.unlocked, Math.min(stages.length - 1, stageIndex + 1));
