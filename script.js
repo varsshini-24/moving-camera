@@ -17,6 +17,8 @@
   const PLAYER_ACCELERATION = 1900;
   const PLAYER_MAX_SPEED = 280;
   const MAX_COLLISION_STEP = 9;
+  const COYOTE_TIME = 0.1;
+  const JUMP_BUFFER_TIME = 0.1;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -389,10 +391,10 @@
     } else player.vx *= Math.exp(-10 * dt);
     player.vx = clamp(player.vx, -maxSpeed, maxSpeed);
     if (Math.abs(player.vx) < 4) player.vx = 0;
-    if (jump && !player.jumpHeld) player.jumpBuffer = 0.1;
+    if (jump && !player.jumpHeld) player.jumpBuffer = JUMP_BUFFER_TIME;
     player.jumpHeld = jump;
     player.jumpBuffer = Math.max(0, player.jumpBuffer - dt);
-    player.coyote = player.grounded ? 0.1 : Math.max(0, player.coyote - dt);
+    player.coyote = player.grounded ? COYOTE_TIME : Math.max(0, player.coyote - dt);
 
     if (player.grounded && player.groundPlatform && player.groundPlatform.moving) {
       const p = player.groundPlatform;
