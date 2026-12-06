@@ -48,7 +48,7 @@
         { x: 770, y: 365, w: 70, h: 16 }
       ],
       spikes: [{ x: 240, y: 492, w: 430, h: 32 }],
-      signs: [{ x: 20, y: 300, lines: ["A / D  MOVE", "SPACE  JUMP", "J / DRAG  PULL"] }],
+      signs: [{ x: 20, y: 300, lines: ["A / D  MOVE", "SPACE  JUMP", "J / DRAG  PAN"] }],
       portal: [874, 408], shard: [592, 355], par: [520, 3], parScore: 560
     },
     {
@@ -61,7 +61,7 @@
         { x: 490, y: 120, w: 160, h: 18 }, { x: 660, y: 120, w: 300, h: 420 }
       ],
       spikes: [{ x: 0, y: 515, w: 255, h: 25 }],
-      signs: [{ x: 18, y: 275, lines: ["WASD  MOVE", "SPACE  JUMP", "I / DRAG  LIFT"] }],
+      signs: [{ x: 18, y: 275, lines: ["WASD  MOVE", "SPACE  JUMP", "I / DRAG  PAN UP"] }],
       portal: [820, 58], shard: [359, 142], par: [350, 3], parScore: 500
     },
     {
