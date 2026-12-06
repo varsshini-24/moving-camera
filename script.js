@@ -14,6 +14,8 @@
     pink: "#ff608c", green: "#8df2bb", platform: "#334d66"
   };
   const SAVE_KEY = "moving-camera-save-v1";
+  const PLAYER_ACCELERATION = 1900;
+  const PLAYER_MAX_SPEED = 280;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -378,8 +380,8 @@
     const left = keys.has("a") || keys.has("arrowleft");
     const right = keys.has("d") || keys.has("arrowright");
     const jump = keys.has("w") || keys.has("arrowup") || keys.has(" ");
-    const accel = 1900;
-    const maxSpeed = 280;
+    const accel = PLAYER_ACCELERATION;
+    const maxSpeed = PLAYER_MAX_SPEED;
     if (left !== right) {
       player.vx += (right ? 1 : -1) * accel * dt;
       player.facing = right ? 1 : -1;
