@@ -114,7 +114,7 @@
     },
     {
       name: "Alignment", subtitle: "Two parallax layers. One narrow alignment window.",
-      spawn: [58, 405], bounds: [0, 520, 0, 0], par: [780, 6], prompt: "USE THE CYAN MARKERS TO ALIGN THE MOVING STEPS",
+      spawn: [58, 405], bounds: [0, 520, 0, 0], par: [780, 6], prompt: "ALIGN BOTH PARALLAX STEPS WITH THE CYAN MARKERS",
       platforms: [
         { x: 0, y: 470, w: 175, h: 70 }, { x: 265, y: 420, w: 78, h: 16, type: "CAM_LOCKED" },
         { x: 430, y: 360, w: 80, h: 16, type: "PARALLAX", factor: 0.5 },
@@ -127,7 +127,7 @@
     },
     {
       name: "Final Exposure", subtitle: "Everything you learned. One last image to frame.",
-      spawn: [58, 405], bounds: [-220, 620, -150, 0], prompt: "TRIGGERS · INVERSE WALL · DUAL-AXIS PAN · SPIKES",
+      spawn: [58, 405], bounds: [-220, 620, -150, 0], prompt: "FINAL TEST - TRIGGERS - INVERSE WALL - DUAL-AXIS PAN",
       platforms: [
         { x: 0, y: 470, w: 170, h: 70 }, { x: 265, y: 415, w: 85, h: 16, type: "CAM_LOCKED" },
         { x: 420, y: 350, w: 88, h: 16, type: "PARALLAX", factor: -0.6 },
