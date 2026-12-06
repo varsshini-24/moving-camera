@@ -235,7 +235,6 @@
   let audioContext = null;
   let musicMuted = save.muted;
   let panTick = 0;
-  let priorGrounded = false;
 
   function sound(kind) {
     if (musicMuted) return;
