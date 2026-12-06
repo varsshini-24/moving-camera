@@ -267,6 +267,7 @@
   }
 
   function emit(x, y, color, count, opts) {
+    if (particles.length > 240) particles.splice(0, particles.length - 240);
     const o = opts || {};
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
