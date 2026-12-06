@@ -38,3 +38,7 @@ Camera movement is part of the puzzle: camera-locked platforms move with the vie
 - `script.js` — game loop, physics, stages, camera, rendering, UI, persistence, and synthesized audio
 
 The canvas uses a fixed 960×540 logical coordinate system and scales to fit the available viewport.
+
+## Credits
+
+Game design and 30-phase feature specification: [@varsshini-24](https://github.com/varsshini-24).
