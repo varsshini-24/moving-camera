@@ -747,7 +747,7 @@
   function drawSelect() {
     drawBackground(); buttons.length = 0; panel(135, 49, 690, 440);
     drawText("STAGE SELECT", W / 2, 91, 24, COLORS.white, "center");
-    drawText("Choose an unlocked signal to tune into.", W / 2, 115, 11, COLORS.muted, "center");
+    drawText(`SHARDS ${save.shards.filter(Boolean).length}/${stages.length}   -   SELECT AN UNLOCKED SIGNAL`, W / 2, 115, 11, COLORS.muted, "center");
     const cols = 4, cellW = 142, cellH = 116, gap = 14, startX = 168, startY = 144;
     for (let i = 0; i < stages.length; i++) {
       const x = startX + (i % cols) * (cellW + gap), y = startY + Math.floor(i / cols) * (cellH + 10);
