@@ -678,14 +678,15 @@
     drawText(`TOTAL SHARDS ${save.shards.filter(Boolean).length}/${stages.length}`, 40, 124, 9, COLORS.muted);
 
     const barX = 398, barY = H - 31, barW = 164;
+    const sliderW = (barW - 24) / 2;
     ctx.fillStyle = "#08111dcc"; roundedRect(ctx, 380, H - 51, 200, 39, 10); ctx.fill();
     drawText("X", 394, barY + 4, 8, COLORS.muted); drawText("Y", 480, barY + 4, 8, COLORS.muted);
-    ctx.fillStyle = "#26374a"; ctx.fillRect(barX, barY - 5, 62, 4); ctx.fillRect(barX + 86, barY - 5, 62, 4);
+    ctx.fillStyle = "#26374a"; ctx.fillRect(barX, barY - 5, sliderW, 4); ctx.fillRect(barX + sliderW + 24, barY - 5, sliderW, 4);
     const b = activeCameraBounds();
     const rx = b.maxX > b.minX ? (camera.x - b.minX) / (b.maxX - b.minX) : 0;
     const ry = b.maxY > b.minY ? (camera.y - b.minY) / (b.maxY - b.minY) : 0;
-    ctx.fillStyle = COLORS.cyan; ctx.fillRect(barX + 62 * clamp(rx, 0, 1) - 3, barY - 7, 6, 8);
-    ctx.fillStyle = COLORS.amber; ctx.fillRect(barX + 86 + 62 * clamp(ry, 0, 1) - 3, barY - 7, 6, 8);
+    ctx.fillStyle = COLORS.cyan; ctx.fillRect(barX + sliderW * clamp(rx, 0, 1) - 3, barY - 7, 6, 8);
+    ctx.fillStyle = COLORS.amber; ctx.fillRect(barX + sliderW + 24 + sliderW * clamp(ry, 0, 1) - 3, barY - 7, 6, 8);
     drawText("IJKL / DRAG PAN", W / 2, 28, 9, COLORS.muted, "center");
 
     const color = camera.limitsHit ? COLORS.amber : (Math.abs(camera.targetX - camera.x) + Math.abs(camera.targetY - camera.y) > 4 ? COLORS.cyan : "#4c7588");
