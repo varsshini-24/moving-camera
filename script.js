@@ -173,8 +173,8 @@
       Object.assign(this, data);
       this.type = data.type || "STATIC";
       this.factor = data.factor === undefined ? 1 : data.factor;
-      this.originX = data.x;
-      this.originY = data.y;
+      this.originX = data.originX === undefined ? data.x : data.originX;
+      this.originY = data.originY === undefined ? data.y : data.originY;
       this.prevX = data.x;
       this.prevY = data.y;
       this.dx = 0;
