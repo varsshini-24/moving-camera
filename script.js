@@ -16,6 +16,7 @@
   const SAVE_KEY = "moving-camera-save-v1";
   const PLAYER_ACCELERATION = 1900;
   const PLAYER_MAX_SPEED = 280;
+  const MAX_COLLISION_STEP = 9;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -418,7 +419,7 @@
     if (!jump && player.vy < -170) player.vy *= 0.55;
 
     player.vy = Math.min(900, player.vy + 1650 * dt);
-    const substeps = Math.max(1, Math.ceil(Math.max(Math.abs(player.vx * dt), Math.abs(player.vy * dt)) / 9));
+    const substeps = Math.max(1, Math.ceil(Math.max(Math.abs(player.vx * dt), Math.abs(player.vy * dt)) / MAX_COLLISION_STEP));
     const sx = player.vx * dt / substeps;
     const sy = player.vy * dt / substeps;
     const oldGrounded = player.grounded;
