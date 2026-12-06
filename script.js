@@ -689,7 +689,7 @@
     drawText("IJKL / DRAG PAN", W / 2, 28, 9, COLORS.muted, "center");
 
     const color = camera.limitsHit ? COLORS.amber : (Math.abs(camera.targetX - camera.x) + Math.abs(camera.targetY - camera.y) > 4 ? COLORS.cyan : "#4c7588");
-    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.globalAlpha = 0.7 + Math.sin(time * 5) * 0.2;
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.lineJoin = "miter"; ctx.globalAlpha = 0.7 + Math.sin(time * 5) * 0.2;
     const m = 16, len = 34;
     for (const [x, y, sx, sy] of [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]]) {
       ctx.beginPath(); ctx.moveTo(x + sx * len, y); ctx.lineTo(x, y); ctx.lineTo(x, y + sy * len); ctx.stroke();
