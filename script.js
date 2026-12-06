@@ -445,10 +445,10 @@
   }
 
   function updateWorld(dt) {
-    if (keys.has("i")) cameraPan(0, -300 * dt * save.sensitivity);
-    if (keys.has("k")) cameraPan(0, 300 * dt * save.sensitivity);
-    if (keys.has("j")) cameraPan(-300 * dt * save.sensitivity, 0);
-    if (keys.has("l")) cameraPan(300 * dt * save.sensitivity, 0);
+    if (keys.has("i")) cameraPan(0, -CAMERA_PAN_SPEED * dt * save.sensitivity);
+    if (keys.has("k")) cameraPan(0, CAMERA_PAN_SPEED * dt * save.sensitivity);
+    if (keys.has("j")) cameraPan(-CAMERA_PAN_SPEED * dt * save.sensitivity, 0);
+    if (keys.has("l")) cameraPan(CAMERA_PAN_SPEED * dt * save.sensitivity, 0);
 
     const b = activeCameraBounds();
     camera.targetX = clamp(camera.targetX, b.minX, b.maxX);
