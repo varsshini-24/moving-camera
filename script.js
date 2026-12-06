@@ -883,7 +883,7 @@
   window.addEventListener("keydown", (event) => {
     const key = event.key.toLowerCase();
     if ([" ", "arrowup", "arrowdown", "arrowleft", "arrowright"].includes(key)) event.preventDefault();
-    if (key === "escape") {
+    if (key === "escape" && !event.repeat) {
       if (state === State.PLAYING) state = State.PAUSED;
       else if (state === State.PAUSED) state = State.PLAYING;
       else if (state !== State.MENU) state = State.MENU;
