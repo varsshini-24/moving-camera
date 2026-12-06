@@ -242,7 +242,7 @@
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
       audioContext = audioContext || new Audio();
-      if (audioContext.state === "suspended") audioContext.resume();
+      if (audioContext.state === "suspended") audioContext.resume().catch((error) => console.warn("Audio context could not resume.", error));
       const osc = audioContext.createOscillator();
       const gain = audioContext.createGain();
       const now = audioContext.currentTime;
