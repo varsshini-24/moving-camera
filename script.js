@@ -19,6 +19,7 @@
   const MAX_COLLISION_STEP = 9;
   const COYOTE_TIME = 0.1;
   const JUMP_BUFFER_TIME = 0.1;
+  const DEATH_PLANE_MARGIN = 100;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -438,7 +439,7 @@
     player.squash = lerp(player.squash, 1, Math.min(1, dt * 10));
     player.stretch = lerp(player.stretch, 1, Math.min(1, dt * 10));
     if (Math.abs(player.vx) > 25) player.runTime += dt * Math.abs(player.vx) / 75;
-    if (player.y > H + camera.y + 100) respawn();
+    if (player.y > H + camera.y + DEATH_PLANE_MARGIN) respawn();
   }
 
   function updateWorld(dt) {
