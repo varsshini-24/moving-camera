@@ -21,6 +21,7 @@
   const JUMP_BUFFER_TIME = 0.1;
   const DEATH_PLANE_MARGIN = 100;
   const PORTAL_COLLISION = { w: 42, h: 56 };
+  const CAMERA_LERP_SPEED = 7.5;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -209,7 +210,7 @@
   }
 
   const player = new Player();
-  const camera = { x: 0, y: 0, targetX: 0, targetY: 0, lerpSpeed: 7.5, manualLock: false, limitsHit: false, shifts: 0, distance: 0 };
+  const camera = { x: 0, y: 0, targetX: 0, targetY: 0, lerpSpeed: CAMERA_LERP_SPEED, manualLock: false, limitsHit: false, shifts: 0, distance: 0 };
   let state = State.MENU;
   let stageIndex = 0;
   let level = null;
