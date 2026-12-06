@@ -549,7 +549,9 @@
       ctx.strokeStyle = p.type === "PARALLAX" ? "#ffc46b55" : "#62e8f455";
       ctx.strokeRect(p.originX, p.originY, p.w, p.h);
       ctx.setLineDash([]);
-      ctx.beginPath(); ctx.moveTo(p.originX + p.w / 2, p.originY + p.h / 2); ctx.lineTo(p.x + p.w / 2, p.y + p.h / 2); ctx.stroke();
+      if (Math.abs(p.x - p.originX) + Math.abs(p.y - p.originY) > 1) {
+        ctx.beginPath(); ctx.moveTo(p.originX + p.w / 2, p.originY + p.h / 2); ctx.lineTo(p.x + p.w / 2, p.y + p.h / 2); ctx.stroke();
+      }
       ctx.restore();
     }
     const grad = ctx.createLinearGradient(p.x, p.y, p.x, p.y + p.h);
