@@ -66,7 +66,7 @@
     },
     {
       name: "Negative Space", subtitle: "Inverse parallax retracts the wall from your path.",
-      spawn: [70, 390], bounds: [0, 300, 0, 0], par: [520, 4], prompt: "PAN RIGHT — INVERSE WALLS MOVE LEFT",
+      spawn: [70, 390], bounds: [0, 300, 0, 0], par: [520, 4], prompt: "PAN RIGHT - INVERSE WALL RETRACTS LEFT",
       platforms: [
         { x: 0, y: 470, w: 230, h: 70 }, { x: 565, y: 470, w: 395, h: 70 },
         { x: 285, y: 400, w: 90, h: 18, type: "CAM_LOCKED" },
@@ -79,7 +79,7 @@
     },
     {
       name: "Air Control", subtitle: "The camera can move the landing spot while you're airborne.",
-      spawn: [62, 385], bounds: [-300, 360, 0, 0], par: [580, 4], prompt: "JUMP FIRST, THEN PAN A PLATFORM UNDER YOUR FALL",
+      spawn: [62, 385], bounds: [-300, 360, 0, 0], par: [580, 4], prompt: "JUMP FIRST, PAN MID-AIR, CATCH THE SHIFTED STEP",
       platforms: [
         { x: 0, y: 470, w: 155, h: 70 }, { x: 280, y: 415, w: 105, h: 18, type: "CAM_LOCKED" },
         { x: 430, y: 350, w: 100, h: 18, type: "CAM_LOCKED" },
