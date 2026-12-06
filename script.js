@@ -20,6 +20,7 @@
   const COYOTE_TIME = 0.1;
   const JUMP_BUFFER_TIME = 0.1;
   const DEATH_PLANE_MARGIN = 100;
+  const PORTAL_COLLISION = { w: 42, h: 56 };
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
   const lerp = (a, b, t) => a + (b - a) * t;
   const intersects = (a, b) => {
@@ -468,7 +469,7 @@
     if ((level.spikes || []).some((spike) => intersects(player, spike))) {
       respawn(); return;
     }
-    if (level.portal && intersects(player, { x: level.portal[0], y: level.portal[1], w: 42, h: 56 })) {
+    if (level.portal && intersects(player, { x: level.portal[0], y: level.portal[1], w: PORTAL_COLLISION.w, h: PORTAL_COLLISION.h })) {
       nextStage(); return;
     }
     if (level.shard && !shardTaken && intersects(player, { x: level.shard[0] - 12, y: level.shard[1] - 12, w: 24, h: 24 })) {
